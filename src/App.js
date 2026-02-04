@@ -1,23 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import React, { useState } from "react";
 
 function App() {
+  let foods = ["Pizza", "Burger", "Biryani", "Pasta"];
+
+  const [message, setMessage] = useState(
+    "Select a food that you love!"
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container mt-5">
+      <div className="card p-4 shadow">
+        <h2 className="text-center mb-4">My Favorite Foods</h2>
+
+        {foods.map((food, index) => (
+          <div
+            key={index}
+            className="d-flex justify-content-between align-items-center mb-2"
+          >
+            <span>{food}</span>
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={() => setMessage(`I love ${food}!`)}
+            >
+              Love it ❤️
+            </button>
+          </div>
+        ))}
+
+        <div className="alert alert-success mt-4 text-center">
+          {message}
+        </div>
+      </div>
     </div>
   );
 }
